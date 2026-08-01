@@ -1,0 +1,41 @@
+{
+  "shots": [
+    {
+      "shot_id": 1,
+      "visual_description": "大雨倾盆的深夜街道，积水反射着街边霓虹与咖啡馆温暖的橘色灯光。李明独自站在咖啡馆屋檐下，身后是模糊的雨幕，身前是透着暖光的玻璃橱窗。",
+      "character_action": "李明微微缩着肩膀，双手插在风衣口袋里，目光透过雨幕望向咖啡馆内部。",
+      "dialogue_narration": "",
+      "shot_type": "全景固定",
+      "image_prompt": "Cinematic wide shot, heavy rain at night, wet street reflecting neon lights, warm orange glow from a cozy coffee shop window, a man standing under the awning, moody atmosphere, film grain, subtle cyberpunk vibe, 16:9 aspect ratio, highly detailed."
+    },
+    {
+      "shot_id": 2,
+      "visual_description": "镜头透过布满雨滴的玻璃窗向内拍摄，前景是模糊的水珠，后景焦点落在靠窗座位上。小雨正独自坐着，低头看着杯中的咖啡，店内暖黄色的灯光勾勒出她的侧影。",
+      "character_action": "李明在画外微微前倾身体试图看清；店内的小雨轻轻搅动着咖啡，神情平静而略带落寞。",
+      "dialogue_narration": "[旁白] 三年了，这扇窗后的风景，似乎什么都没变。",
+      "shot_type": "近景缓推",
+      "image_prompt": "Over-the-shoulder shot looking through a rain-streaked glass window, blurred water droplets in foreground, sharp focus on a young woman sitting alone by the window inside a warm coffee shop, stirring coffee, soft warm interior lighting contrasting with cold blue exterior, cinematic depth of field, emotional mood, 16:9."
+    },
+    {
+      "shot_id": 3,
+      "visual_description": "李明的侧脸特写，玻璃窗上的雨水折射着店内透出的暖光，在他脸上形成斑驳的光影。他的眼神中交织着惊讶、怀念与深深的犹豫。",
+      "character_action": "李明眼神微颤，喉结轻轻滚动，嘴唇微张似乎想呼喊，但最终又紧紧抿住，呼吸变得沉重。",
+      "dialogue_narration": "",
+      "shot_type": "特写固定",
+      "image_prompt": "Extreme close-up of a young man's side profile, rain reflections and warm window light casting dappled shadows on his face, expressive eyes showing shock and hesitation, cinematic lighting, high contrast, shallow depth of field, emotional portrait, 8k resolution, photorealistic."
+    },
+    {
+      "shot_id": 4,
+      "visual_description": "画面聚焦在咖啡馆复古的黄铜门把手上，金属表面倒映着店内小雨模糊的轮廓和温暖的灯光。雨水顺着门框滴落，砸在底部的台阶上。",
+      "character_action": "李明的手缓缓入画，指尖微微颤抖着，最终轻轻握住冰冷的黄铜门把手，动作停顿在半空，没有按下。",
+      "dialogue_narration": "",
+      "shot_type": "大特写缓推",
+      "image_prompt": "Macro close-up of a vintage brass door handle, metallic surface reflecting a blurred warm silhouette of a woman inside, raindrops falling from the door frame, shallow depth of field, moody lighting, cinematic composition, suspenseful atmosphere, highly detailed texture, 16:9."
+    }
+  ],
+  "model": "qwen3.7-plus",
+  "usage": {
+    "prompt_tokens": 766,
+    "completion_tokens": 2980
+  }
+}
