@@ -65,6 +65,22 @@ STYLE_GUIDE = {
         "emotion": "恢宏、神秘、敬畏、超然",
         "avoid": "不要日常写实光，不要小家子气构图，避免轻快节奏",
     },
+    "人像摄影": {
+        "shot_preference": "近景和特写为主，大光圈浅景深虚化背景（f/1.4-f/2.8效果），85mm-135mm人像焦段视角",
+        "lighting": "柔和自然光为主，环形灯/侧逆光勾勒轮廓，眼神光(catchlight)必备，避免硬阴影",
+        "rhythm": "静态为主，每帧是一张独立的人像摄影作品。构图为先，表情捕捉决定成败。",
+        "color_palette": "natural skin tones, soft bokeh, creamy background blur, warm golden hour, subtle color grading",
+        "emotion": "真实、自然、有故事感，透过表情传递内心",
+        "avoid": "不要广角畸变，不要过度磨皮/美颜滤镜感，不要僵硬摆拍，不要杂乱背景",
+    },
+    "电影写真": {
+        "shot_preference": "中景和近景为主，宽银幕构图（2.35:1画幅感），画面大幅留白，人物偏画面一侧（rule of thirds）",
+        "lighting": "戏剧光为主，伦勃朗光/低调用光(high contrast chiaroscuro)，单光源侧光，大面积暗部留黑",
+        "rhythm": "完全静态，每一帧是一张cinematic still。构图即叙事，人物的静默中蕴含戏剧张力。",
+        "color_palette": "cinematic color grading, teal and orange, desaturated shadows, rich blacks, film grain, 35mm film look",
+        "emotion": "电影感、叙事性、沉默中有力量，像电影海报或剧照",
+        "avoid": "不要过度明亮，不要平面光/环形灯效果，不要廉价数码感色彩，不要杂乱构图",
+    },
 }
 
 
@@ -325,6 +341,40 @@ def generate_storyboard(
 def get_style_guide_text(style: str) -> str:
     """获取指定风格的指引文本（用于视觉设定生成等场景）"""
     return build_style_instruction(style, "")
+
+
+# ============================================================
+# 视频模型提示词格式转换
+# ============================================================
+
+def format_prompt_for_video_model(image_prompt: str, model: str) -> str:
+    """将通用 image_prompt 转换为指定视频模型的提示词格式"""
+    if model == "通用模板":
+        return image_prompt
+    elif model == "豆包 Seedance":
+        return _to_seedance(image_prompt)
+    elif model == "Google VEO":
+        return _to_veo(image_prompt)
+    else:
+        return image_prompt
+
+
+def _to_seedance(prompt: str) -> str:
+    """转换为 Seedance 2.0 结构化模板"""
+    return f"""【画面】{prompt}
+【镜头】根据画面内容自动匹配景别和运镜
+【风格】电影感，高画质，画面稳定
+【约束】角色一致性，无畸变，8 seconds，1080p"""
+
+
+def _to_veo(prompt: str) -> str:
+    """转换为 Google VEO 电影感英文描述"""
+    return f"""{prompt}
+Camera movement should be smooth and cinematic. High quality, stable composition.
+Duration: 8 seconds. Audio: ambient atmosphere matching the scene."""
+
+
+VIDEO_MODEL_OPTIONS = ["通用模板", "豆包 Seedance", "Google VEO"]
 
 
 # ============================================================

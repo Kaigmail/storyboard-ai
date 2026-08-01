@@ -3,6 +3,9 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
-
+config.json
+dist/
+build/
+*.spec
 test_*.py
 test_*.json

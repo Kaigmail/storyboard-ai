@@ -1,0 +1,6 @@
+flask>=3.0
+openai>=1.0
+python-dotenv>=1.0
+dashscope>=1.25.15
+cryptography
+requests

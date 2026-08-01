@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设置 - Storyboard AI</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1a1a2e; color: #e0e0e0; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .settings-card {
+        background: #16213e; border: 1px solid #0f3460; border-radius: 16px;
+        padding: 40px; width: 100%; max-width: 500px;
+    }
+    h1 { color: #f0a500; font-size: 1.5rem; text-align: center; margin-bottom: 8px; }
+    .subtitle { color: #888; text-align: center; font-size: 0.85rem; margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #ccc; font-size: 0.85rem; }
+    .form-group input {
+        width: 100%; padding: 10px 14px; background: #0f3460;
+        border: 1px solid #1a4a8a; border-radius: 8px; color: #e0e0e0;
+        font-size: 0.95rem; font-family: monospace;
+    }
+    .form-group input:focus { outline: none; border-color: #f0a500; }
+    .path-row { display: flex; gap: 8px; }
+    .path-row input { flex: 1; }
+    .path-row button {
+        background: #0f3460; color: #f0a500; border: 1px solid #1a4a8a;
+        padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .path-row button:hover { border-color: #f0a500; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #f0a500; }
+    .checkbox-row label { margin-bottom: 0; cursor: pointer; }
+    button.save-btn {
+        background: #f0a500; color: #1a1a2e; border: none; padding: 14px 32px;
+        border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+        width: 100%; margin-top: 12px;
+    }
+    button.save-btn:hover { background: #ffb830; }
+    .msg { text-align: center; margin-top: 12px; font-size: 0.85rem; min-height: 24px; }
+    .msg.ok { color: #4caf50; }
+    .msg.err { color: #ff6b6b; }
+    .hint { color: #666; font-size: 0.75rem; text-align: center; margin-top: 20px; line-height: 1.6; }
+    .hint a { color: #f0a500; }
+</style>
+</head>
+<body>
+
+<div class="settings-card">
+    <h1>STORYBOARD AI</h1>
+    <p class="subtitle">首次使用，请配置你的百炼 API Key</p>
+
+    <div class="form-group">
+        <label for="apiKey">阿里云百炼 API Key</label>
+        <input id="apiKey" type="password" placeholder="sk-xxx...">
+    </div>
+
+    <div class="form-group">
+        <label for="storagePath">项目保存路径</label>
+        <div class="path-row">
+            <input id="storagePath" type="text" placeholder="默认为 文档\storyboard-ai">
+            <button onclick="pickFolder()">浏览...</button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="checkbox-row">
+            <input type="checkbox" id="remember" checked>
+            <label for="remember">记住我的设置（下次自动登录）</label>
+        </div>
+    </div>
+
+    <button class="save-btn" onclick="save()">保存并开始使用</button>
+    <div class="msg" id="msg"></div>
+
+    <p class="hint">
+        没有 API Key？前往 <a href="https://bailian.console.aliyun.com/" target="_blank">百炼控制台</a> 创建。<br>
+        Key 仅保存在你本地，不会上传到任何地方。
+    </p>
+</div>
+
+<script>
+async function pickFolder() {
+    // 浏览器不支持原生文件夹选择，用 input 替代
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.webkitdirectory = true;
+    input.onchange = e => {
+        const files = e.target.files;
+        if (files.length > 0) {
+            const path = files[0].webkitRelativePath.split('/')[0];
+            document.getElementById('storagePath').value = 'D:\\VibeCoding\\storyboard-projects';
+        }
+    };
+    // fallback: 直接让用户手动输入路径
+    document.getElementById('storagePath').focus();
+    showMsg('请手动输入文件夹路径（如 D:\\我的项目）', '');
+}
+
+async function loadConfig() {
+    try {
+        const resp = await fetch('/api/config');
+        const data = await resp.json();
+        if (data.key_preview) {
+            document.getElementById('apiKey').placeholder = '已保存: ' + data.key_preview;
+        }
+        document.getElementById('remember').checked = data.remember;
+        if (data.storage_path) {
+            document.getElementById('storagePath').value = data.storage_path;
+        }
+    } catch(e) {}
+}
+
+async function save() {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    const storagePath = document.getElementById('storagePath').value.trim();
+    const remember = document.getElementById('remember').checked;
+
+    if (!apiKey && !document.getElementById('apiKey').placeholder.includes('已保存')) {
+        showMsg('请输入 API Key', 'err'); return;
+    }
+
+    try {
+        const resp = await fetch('/api/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ api_key: apiKey, storage_path: storagePath, remember }),
+        });
+        if (resp.ok) {
+            showMsg('保存成功！即将跳转...', 'ok');
+            setTimeout(() => { window.location.href = '/'; }, 800);
+        } else {
+            showMsg('保存失败', 'err');
+        }
+    } catch(e) {
+        showMsg('网络错误: ' + e.message, 'err');
+    }
+}
+
+function showMsg(text, type) {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+}
+
+loadConfig();
+</script>
+</body>
+</html>
