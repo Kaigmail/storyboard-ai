@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI短剧分镜生成器 - Demo</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1a1a2e; color: #e0e0e0; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+    .container { width: 100%; max-width: 1000px; padding: 24px 20px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .topbar h1 { font-size: 1.6rem; color: #f0a500; letter-spacing: 2px; }
+    .topbar .badge { background: #0f3460; color: #888; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; }
+    .topbar-actions { display: flex; gap: 10px; }
+    .icon-btn { background: #16213e; border: 1px solid #0f3460; color: #aaa; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+    .icon-btn:hover { border-color: #f0a500; color: #f0a500; }
+
+    .input-section { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.82rem; }
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%; padding: 9px 12px; background: #0f3460; border: 1px solid #1a4a8a;
+        border-radius: 8px; color: #e0e0e0; font-size: 0.9rem; font-family: inherit;
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: flex; gap: 12px; }
+    .form-row .form-group { flex: 1; }
+    .style-options { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .style-btn { padding: 7px 14px; border: 1px solid #1a4a8a; border-radius: 18px; background: #0f3460; color: #aaa; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+    .style-btn:hover { border-color: #f0a500; color: #f0a500; }
+    .style-btn.active { background: #f0a500; color: #1a1a2e; border-color: #f0a500; font-weight: 600; }
+    button.gen-btn { background: #f0a500; color: #1a1a2e; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 6px; }
+    button.gen-btn:hover { background: #ffb830; }
+
+    .visual-setting-card { display: none; background: #16213e; border: 1px solid #2a4a7a; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
+    .visual-setting-card.show { display: block; }
+    .visual-setting-card h3 { color: #8ab4f8; font-size: 0.9rem; margin-bottom: 10px; }
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+    .vs-field { font-size: 0.76rem; line-height: 1.4; }
+    .vs-label { color: #888; font-size: 0.68rem; text-transform: uppercase; }
+    .ref-panel { display: none; background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
+    .ref-panel.show { display: block; }
+    .ref-panel h3 { color: #8ab4f8; font-size: 0.9rem; margin-bottom: 12px; }
+    .ref-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .ref-card { flex: 1; min-width: 180px; max-width: 240px; background: #0f3460; border-radius: 10px; overflow: hidden; text-align: center; }
+    .ref-card-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #0a0a1a; display: flex; align-items: center; justify-content: center; color: #555; font-size: 0.75rem; }
+    .ref-card-label { padding: 6px; font-size: 0.74rem; color: #aaa; }
+
+    .result-section { display: none; }
+    .result-section.show { display: block; }
+    .result-meta { text-align: center; color: #888; margin-bottom: 18px; font-size: 0.82rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .shot-card { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; overflow: hidden; }
+    .shot-card:hover { border-color: #f0a500; }
+    .shot-image-wrap { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #0a0a1a 0%, #16213e 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .demo-image-text { color: #555; font-size: 0.8rem; text-align: center; padding: 20px; }
+    .shot-body { padding: 14px 18px; }
+    .shot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #0f3460; }
+    .shot-number { font-size: 1rem; font-weight: 700; color: #f0a500; }
+    .shot-type-tag { background: #0f3460; color: #8ab4f8; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; }
+    .shot-field { margin-bottom: 8px; }
+    .shot-field-label { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .shot-field-value { font-size: 0.82rem; line-height: 1.5; }
+    .prompt-box { background: #0a0a1a; border: 1px solid #333; border-radius: 6px; padding: 8px; margin-top: 3px; font-size: 0.73rem; color: #aaa; word-break: break-all; }
+    .prompt-box .prompt-actions { margin-top: 6px; display: flex; gap: 6px; }
+    .prompt-box .prompt-actions select { background: #0a0a1a; color: #aaa; border: 1px solid #333; border-radius: 3px; font-size: 0.65rem; padding: 2px 4px; }
+    .prompt-box .prompt-actions button { background: #f0a500; color: #1a1a2e; border: none; padding: 2px 8px; border-radius: 3px; font-size: 0.65rem; cursor: pointer; }
+
+    .demo-notice { background: #2a2a0a; border: 1px solid #5a5a1a; border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; color: #f0a500; font-size: 0.8rem; text-align: center; }
+    .footer { text-align: center; padding: 40px 0; color: #555; font-size: 0.75rem; }
+    .footer a { color: #f0a500; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>STORYBOARD AI</h1>
+            <span class="badge">静态演示版</span>
+        </div>
+        <div class="topbar-actions">
+            <a class="icon-btn" href="https://github.com/Kaigmail/storyboard-ai" target="_blank" style="text-decoration:none">GitHub</a>
+        </div>
+    </div>
+
+    <div class="demo-notice">
+        ⚡ 静态演示版 — 点击"生成"查看完整 UI 效果。完整版请下载 <a href="https://github.com/Kaigmail/storyboard-ai" style="color:#f0a500" target="_blank">GitHub 仓库</a> 的 EXE 文件运行。
+    </div>
+
+    <div class="input-section">
+        <div class="form-group"><label>短剧主题</label><input id="topic" type="text" placeholder="比如：雨夜重逢..."></div>
+        <div class="form-group"><label>剧本内容</label><textarea id="script" rows="4" placeholder="用大白话描述你的故事...">大雨倾盆的夜晚，李明站在曾经和女友常去的咖啡馆门口躲雨。透过被雨水模糊的玻璃窗，他看到了三年未见的前女友小雨，她正独自坐在靠窗的位置。李明犹豫着要不要进去，手已经放在了门把手上。</textarea></div>
+        <div class="form-row">
+            <div class="form-group"><label>分镜数量</label><select id="shotTier"><option value="quick">速览 (3-5镜)</option><option value="standard" selected>标准 (6-10镜)</option><option value="full">完整 (10-20镜)</option></select></div>
+            <div class="form-group"><label>视频提示词格式</label><select id="videoModel"><option value="通用模板" selected>通用模板</option><option value="豆包 Seedance">豆包 Seedance</option><option value="Google VEO">Google VEO</option></select></div>
+        </div>
+        <div class="form-group">
+            <label>风格偏好</label>
+            <div class="style-options" id="styleOptions">
+                <button class="style-btn" data-style="甜宠">甜宠</button>
+                <button class="style-btn" data-style="悬疑">悬疑</button>
+                <button class="style-btn" data-style="搞笑">搞笑</button>
+                <button class="style-btn" data-style="古风">古风</button>
+                <button class="style-btn active" data-style="都市">都市</button>
+                <button class="style-btn" data-style="神话">神话</button>
+                <button class="style-btn" data-style="人像摄影">人像摄影</button>
+                <button class="style-btn" data-style="电影写真">电影写真</button>
+            </div>
+        </div>
+        <div class="form-group"><label>自定义风格（选填）</label><input id="customStyle" type="text" placeholder="比如：王家卫式抽帧+霓虹美学..."></div>
+        <button class="gen-btn" onclick="showDemo()">查看演示效果</button>
+    </div>
+
+    <div class="visual-setting-card show" id="visualSettingCard">
+        <h3>统一视觉设定（示例）</h3>
+        <div class="vs-grid" id="visualSettingGrid">
+            <div class="vs-field"><span class="vs-label">角色设定</span><br>Li Ming: 30-year-old Asian male, tall and lean build, short black hair, wearing a dark gray trench coat...</div>
+            <div class="vs-field"><span class="vs-label">核心场景</span><br>Exterior: dimly lit urban street corner at night, heavy rain, vintage coffee shop with warm yellow glow...</div>
+            <div class="vs-field"><span class="vs-label">画风</span><br>Cinematic photorealistic, shallow depth of field, film grain, 16:9 widescreen composition</div>
+            <div class="vs-field"><span class="vs-label">色调</span><br>Warm amber + cool blue moody night, selective warm accents, desaturated shadows</div>
+            <div class="vs-field"><span class="vs-label">光线</span><br>Low-key cinematic lighting, single source street lamp + warm window glow, high contrast</div>
+            <div class="vs-field"><span class="vs-label">负面约束</span><br>No anime style, no overexposure, no modern LED lights, no distorted faces</div>
+        </div>
+    </div>
+
+    <div class="ref-panel show" id="refPanel">
+        <h3>参考图（示例）</h3>
+        <div class="ref-grid">
+            <div class="ref-card"><div class="ref-card-img"><span class="demo-image-text">角色正面<br>参考图</span></div><div class="ref-card-label">角色正面</div></div>
+            <div class="ref-card"><div class="ref-card-img"><span class="demo-image-text">角色全身<br>参考图</span></div><div class="ref-card-label">角色全身</div></div>
+            <div class="ref-card"><div class="ref-card-img"><span class="demo-image-text">核心场景<br>参考图</span></div><div class="ref-card-label">核心场景</div></div>
+        </div>
+    </div>
+
+    <div class="result-section show" id="resultSection">
+        <div class="result-meta">4 镜 · 模型 qwen3.7-plus · 视觉风格: 悬疑</div>
+        <div class="card-grid" id="cardGrid"></div>
+    </div>
+
+    <div class="footer">
+        完整功能请运行本地 EXE · <a href="https://github.com/Kaigmail/storyboard-ai" target="_blank">GitHub</a> · <a href="https://github.com/Kaigmail/storyboard-ai/blob/master/dist/README.txt" target="_blank">使用指南</a>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.style-btn').forEach(btn => btn.addEventListener('click', function() {
+    document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+}));
+
+const DEMO_SHOTS = [
+    { shot_id: 1, shot_type: "全景固定",
+      visual_description: "大雨倾盆的深夜街道，积水反射着街边霓虹与咖啡馆温暖的橘色灯光。李明独自站在咖啡馆屋檐下，身后是模糊的雨幕，身前是透着暖光的玻璃橱窗。",
+      character_action: "李明微微缩着肩膀，双手插在风衣口袋里，目光透过雨幕望向咖啡馆内部。",
+      dialogue_narration: "",
+      image_prompt: "Cinematic wide shot, heavy rain at night, wet street reflecting neon lights, warm orange glow from a cozy coffee shop window, a man standing under the awning, moody atmosphere, film grain, 16:9 aspect ratio."
+    },
+    { shot_id: 2, shot_type: "近景缓推",
+      visual_description: "镜头透过布满雨滴的玻璃窗向内拍摄，前景是模糊的水珠，后景焦点落在靠窗座位上。小雨正独自坐着，低头看着杯中的咖啡，店内暖黄色的灯光勾勒出她的侧影。",
+      character_action: "小雨轻轻搅动着咖啡，神情平静而略带落寞。",
+      dialogue_narration: "[旁白] 三年了，这扇窗后的风景，似乎什么都没变。",
+      image_prompt: "Over-the-shoulder shot looking through a rain-streaked glass window, blurred water droplets in foreground, sharp focus on a young woman sitting alone by the window inside a warm coffee shop, stirring coffee, soft warm interior lighting contrasting with cold blue exterior, cinematic depth of field."
+    },
+    { shot_id: 3, shot_type: "特写固定",
+      visual_description: "李明的侧脸特写，玻璃窗上的雨水折射着店内透出的暖光，在他脸上形成斑驳的光影。他的眼神中交织着惊讶、怀念与深深的犹豫。",
+      character_action: "李明眼神微颤，喉结轻轻滚动，嘴唇微张似乎想呼喊，但最终又紧紧抿住，呼吸变得沉重。",
+      dialogue_narration: "",
+      image_prompt: "Extreme close-up of a young man's side profile, rain reflections and warm window light casting dappled shadows on his face, expressive eyes showing shock and hesitation, cinematic lighting, high contrast, shallow depth of field."
+    },
+    { shot_id: 4, shot_type: "大特写缓推",
+      visual_description: "画面聚焦在咖啡馆复古的黄铜门把手上，金属表面倒映着店内小雨模糊的轮廓和温暖的灯光。雨水顺着门框滴落，砸在底部的台阶上。",
+      character_action: "李明的手缓缓入画，指尖微微颤抖着，最终轻轻握住冰冷的黄铜门把手，动作停顿在半空，没有按下。",
+      dialogue_narration: "",
+      image_prompt: "Macro close-up of a vintage brass door handle, metallic surface reflecting a blurred warm silhouette of a woman inside, raindrops falling from the door frame, shallow depth of field, moody lighting, suspenseful atmosphere."
+    }
+];
+
+function showDemo() {
+    const style = document.querySelector('.style-btn.active').dataset.style;
+    const videoModel = document.getElementById('videoModel').value;
+    document.getElementById('resultMeta').textContent = `4 镜 · 模型 qwen3.7-plus · 视觉风格: ${style}`;
+    document.getElementById('cardGrid').innerHTML = DEMO_SHOTS.map(s => `
+        <div class="shot-card">
+            <div class="shot-image-wrap"><span class="demo-image-text">Shot ${s.shot_id}<br>演示图片区</span></div>
+            <div class="shot-body">
+                <div class="shot-header"><span class="shot-number">SHOT ${s.shot_id}</span><span class="shot-type-tag">${s.shot_type}</span></div>
+                <div class="shot-field"><div class="shot-field-label">画面描述</div><div class="shot-field-value">${s.visual_description}</div></div>
+                <div class="shot-field"><div class="shot-field-label">人物动作</div><div class="shot-field-value">${s.character_action}</div></div>
+                <div class="shot-field"><div class="shot-field-label">台词 / 旁白</div><div class="shot-field-value">${s.dialogue_narration || '（无）'}</div></div>
+                <div class="shot-field"><div class="shot-field-label">画面提示词</div>
+                    <div class="prompt-box">${s.image_prompt}
+                        <div class="prompt-actions">
+                            <select><option>通用模板</option><option>豆包 Seedance</option><option>Google VEO</option></select>
+                            <button onclick="navigator.clipboard.writeText(this.parentElement.parentElement.childNodes[0].textContent.trim())">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`).join('');
+    document.getElementById('resultSection').classList.add('show');
+    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
