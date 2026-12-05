@@ -19,7 +19,7 @@
 | Status 字段 | `PVTSSF_lAHODIaYQ84Bus_6zhswMms` |
 | ↳ 待做 / 进行中 / 待验收 / 已完成 | `741e8d38` / `4bda8a22` / `c2032fbf` / `d57f9046` |
 | 执行者 字段 | `PVTSSF_lAHODIaYQ84Bus_6zhswYVA` |
-| ↳ Vibe工头 / Cloud Agent / Codex / Hermes / Kai | `9c3500e8` / `add4dd95` / `57a2f61f` / `fb8b7526` / `74ccf4a4` |
+| ↳ Vibe工头 / Cloud Agent / Codex / Hermes / Kai / Dot | `9c3500e8` / `add4dd95` / `57a2f61f` / `fb8b7526` / `74ccf4a4` / `8f1f2b03` |
 | 优先级 字段 | `PVTSSF_lAHODIaYQ84Bus_6zhswYVI` |
 | ↳ P0 / P1 / P2 | `e69eade3` / `4db3f431` / `494efaaf` |
 | Spec 字段（文本） | `PVTF_lAHODIaYQ84Bus_6zhswYVE` |
