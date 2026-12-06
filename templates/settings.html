@@ -58,7 +58,7 @@
     <div class="form-group">
         <label for="storagePath">项目保存路径</label>
         <div class="path-row">
-            <input id="storagePath" type="text" placeholder="默认为 文档\storyboard-ai">
+            <input id="storagePath" type="text" placeholder="默认为 C:\Users\用户名\storyboard-ai">
             <button onclick="pickFolder()">浏览...</button>
         </div>
     </div>
@@ -101,8 +101,8 @@ async function loadConfig() {
     try {
         const resp = await fetch('/api/config');
         const data = await resp.json();
-        if (data.key_preview) {
-            document.getElementById('apiKey').placeholder = '已保存: ' + data.key_preview;
+        if (data.has_key) {
+            document.getElementById('apiKey').placeholder = '已保存或已配置 API Key';
         }
         document.getElementById('remember').checked = data.remember;
         if (data.storage_path) {
