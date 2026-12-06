@@ -8,156 +8,109 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #1a1a2e; color: #e0e0e0; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
     .container { width: 100%; max-width: 1000px; padding: 24px 20px; }
-
-    /* Header */
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     .topbar h1 { font-size: 1.6rem; color: #f0a500; letter-spacing: 2px; }
     .topbar-actions { display: flex; gap: 10px; }
-    .icon-btn { background: #16213e; border: 1px solid #0f3460; color: #aaa; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+    .icon-btn { background: #16213e; border: 1px solid #0f3460; color: #aaa; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
     .icon-btn:hover { border-color: #f0a500; color: #f0a500; }
-
-    /* 输入区 */
     .input-section { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.82rem; }
-    .form-group input, .form-group textarea, .form-group select {
-        width: 100%; padding: 9px 12px; background: #0f3460; border: 1px solid #1a4a8a;
-        border-radius: 8px; color: #e0e0e0; font-size: 0.9rem; font-family: inherit;
-    }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #f0a500; }
-    .form-group textarea { resize: vertical; min-height: 90px; }
-    .form-row { display: flex; gap: 12px; }
-    .form-row .form-group { flex: 1; }
-
-    .style-options { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-    .style-btn { padding: 7px 14px; border: 1px solid #1a4a8a; border-radius: 18px; background: #0f3460; color: #aaa; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
-    .style-btn:hover { border-color: #f0a500; color: #f0a500; }
-    .style-btn.active { background: #f0a500; color: #1a1a2e; border-color: #f0a500; font-weight: 600; }
-
-    button.gen-btn { background: #f0a500; color: #1a1a2e; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 6px; }
-    button.gen-btn:hover { background: #ffb830; }
-    button.gen-btn:disabled { background: #555; cursor: not-allowed; }
-
-    /* 进度 */
-    .progress-panel { display: none; background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
-    .progress-panel.show { display: block; }
-    .progress-bar-wrap { height: 5px; background: #0f3460; border-radius: 3px; margin-bottom: 12px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #f0a500, #ffb830); border-radius: 3px; width: 0%; transition: width 0.5s; }
-    .progress-text { text-align: center; color: #f0a500; font-size: 0.9rem; margin-bottom: 10px; }
-    .stage-list { display: flex; flex-direction: column; gap: 6px; }
-    .stage-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: #666; }
-    .stage-dot { width: 7px; height: 7px; border-radius: 50%; background: #333; flex-shrink: 0; }
-    .stage-item.active { color: #f0a500; } .stage-item.active .stage-dot { background: #f0a500; box-shadow: 0 0 6px #f0a500; }
-    .stage-item.done { color: #4caf50; } .stage-item.done .stage-dot { background: #4caf50; }
-
-    .error-panel { display: none; background: #2e1616; border: 1px solid #5a2a2a; border-radius: 8px; padding: 14px 18px; color: #ff6b6b; margin-bottom: 20px; text-align: center; }
-    .error-panel.show { display: block; }
-
-    /* 视觉设定 + 参考图 */
-    .visual-setting-card { display: none; background: #16213e; border: 1px solid #2a4a7a; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
-    .visual-setting-card.show { display: block; }
-    .visual-setting-card h3 { color: #8ab4f8; font-size: 0.9rem; margin-bottom: 10px; }
-    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
-    .vs-field { font-size: 0.76rem; line-height: 1.4; }
-    .vs-label { color: #888; font-size: 0.68rem; text-transform: uppercase; }
-    .ref-panel { display: none; background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
-    .ref-panel.show { display: block; }
-    .ref-panel h3 { color: #8ab4f8; font-size: 0.9rem; margin-bottom: 12px; }
-    .ref-grid { display: flex; gap: 14px; flex-wrap: wrap; }
-    .ref-card { flex: 1; min-width: 180px; max-width: 240px; background: #0f3460; border-radius: 10px; overflow: hidden; text-align: center; }
-    .ref-card-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #0a0a1a; display: flex; align-items: center; justify-content: center; color: #555; font-size: 0.75rem; }
-    .ref-card-label { padding: 6px; font-size: 0.74rem; color: #aaa; }
-    .ref-card .regen-btn { display: block; width: 100%; padding: 5px; background: #1a1a2e; border: none; color: #f0a500; cursor: pointer; font-size: 0.7rem; }
-    .ref-card .regen-btn:hover { background: #2a2a4e; }
-    .ref-status { padding: 3px; font-size: 0.68rem; }
-    .ref-status.generating { color: #f0a500; } .ref-status.done { color: #4caf50; } .ref-status.failed { color: #ff6b6b; }
-
-    /* 分镜卡片 */
-    .result-section { display: none; }
-    .result-section.show { display: block; }
-    .result-meta { text-align: center; color: #888; margin-bottom: 18px; font-size: 0.82rem; }
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-    .shot-card { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; overflow: hidden; }
-    .shot-card:hover { border-color: #f0a500; }
-    .shot-image-wrap { width: 100%; aspect-ratio: 16/9; background: #0a0a1a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .shot-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .shot-image-placeholder { color: #555; font-size: 0.8rem; }
-    .shot-image-wrap .regen-shot-btn { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.7); color: #f0a500; border: 1px solid #f0a500; padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; cursor: pointer; display: none; }
-    .shot-image-wrap:hover .regen-shot-btn { display: block; }
-    .shot-body { padding: 14px 18px; }
-    .shot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #0f3460; }
-    .shot-number { font-size: 1rem; font-weight: 700; color: #f0a500; }
-    .shot-type-tag { background: #0f3460; color: #8ab4f8; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; }
-    .shot-field { margin-bottom: 8px; }
-    .shot-field-label { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-    .shot-field-value { font-size: 0.82rem; line-height: 1.5; }
-    .prompt-box { background: #0a0a1a; border: 1px solid #333; border-radius: 6px; padding: 8px 36px 8px 8px; margin-top: 3px; font-size: 0.73rem; color: #aaa; word-break: break-all; position: relative; min-height: 40px; }
-    .prompt-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
-    .prompt-actions button { background: #f0a500; color: #1a1a2e; border: none; padding: 2px 8px; border-radius: 3px; font-size: 0.65rem; cursor: pointer; }
-    .prompt-actions select { background: #0a0a1a; color: #aaa; border: 1px solid #333; border-radius: 3px; font-size: 0.65rem; padding: 2px 4px; }
-    .prompt-actions button:hover { background: #ffb830; }
-
-    /* 历史侧边栏 */
-    .history-sidebar { display: none; position: fixed; top: 0; right: 0; width: 300px; height: 100vh; background: #16213e; border-left: 1px solid #0f3460; z-index: 100; overflow-y: auto; padding: 20px; }
-    .history-sidebar.show { display: block; }
-    .history-sidebar h3 { color: #f0a500; margin-bottom: 16px; font-size: 1rem; }
-    .history-item { padding: 10px; border-bottom: 1px solid #0f3460; cursor: pointer; font-size: 0.8rem; }
-    .history-item:hover { background: #1a2a4e; }
-    .history-item .hi-topic { color: #ccc; }
-    .history-item .hi-meta { color: #666; font-size: 0.7rem; margin-top: 3px; }
-    .history-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #aaa; font-size: 1.2rem; cursor: pointer; }
+    .form-group input, .form-group textarea, .form-group select { width:100%; padding:9px 12px; background:#0f3460; border:1px solid #1a4a8a; border-radius:8px; color:#e0e0e0; font-size:0.9rem; font-family:inherit; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline:none; border-color:#f0a500; }
+    .form-group textarea { resize:vertical; min-height:90px; }
+    .form-row { display:flex; gap:12px; } .form-row .form-group { flex:1; }
+    .style-options { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+    .style-btn { padding:7px 14px; border:1px solid #1a4a8a; border-radius:18px; background:#0f3460; color:#aaa; cursor:pointer; font-size:0.8rem; transition:all 0.2s; }
+    .style-btn:hover { border-color:#f0a500; color:#f0a500; }
+    .style-btn.active { background:#f0a500; color:#1a1a2e; border-color:#f0a500; font-weight:600; }
+    button.gen-btn { background:#f0a500; color:#1a1a2e; border:none; padding:12px 28px; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; width:100%; margin-top:6px; }
+    button.gen-btn:hover { background:#ffb830; }
+    button.gen-btn:disabled { background:#555; cursor:not-allowed; }
+    .progress-panel { display:none; background:#16213e; border:1px solid #0f3460; border-radius:12px; padding:20px 24px; margin-bottom:20px; }
+    .progress-panel.show { display:block; }
+    .progress-bar-wrap { height:5px; background:#0f3460; border-radius:3px; margin-bottom:12px; overflow:hidden; }
+    .progress-bar-fill { height:100%; background:linear-gradient(90deg,#f0a500,#ffb830); border-radius:3px; width:0%; transition:width 0.5s; }
+    .progress-text { text-align:center; color:#f0a500; font-size:0.9rem; margin-bottom:10px; }
+    .stage-list { display:flex; flex-direction:column; gap:6px; }
+    .stage-item { display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#666; }
+    .stage-dot { width:7px; height:7px; border-radius:50%; background:#333; flex-shrink:0; }
+    .stage-item.active { color:#f0a500; } .stage-item.active .stage-dot { background:#f0a500; box-shadow:0 0 6px #f0a500; }
+    .stage-item.done { color:#4caf50; } .stage-item.done .stage-dot { background:#4caf50; }
+    .error-panel { display:none; background:#2e1616; border:1px solid #5a2a2a; border-radius:8px; padding:14px 18px; color:#ff6b6b; margin-bottom:20px; text-align:center; }
+    .error-panel.show { display:block; }
+    .visual-setting-card { display:none; background:#16213e; border:1px solid #2a4a7a; border-radius:12px; padding:18px 22px; margin-bottom:20px; }
+    .visual-setting-card.show { display:block; }
+    .visual-setting-card h3 { color:#8ab4f8; font-size:0.9rem; margin-bottom:10px; }
+    .vs-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+    .vs-field { font-size:0.76rem; line-height:1.4; } .vs-label { color:#888; font-size:0.68rem; text-transform:uppercase; }
+    .ref-panel { display:none; background:#16213e; border:1px solid #0f3460; border-radius:12px; padding:18px 22px; margin-bottom:20px; }
+    .ref-panel.show { display:block; }
+    .ref-panel h3 { color:#8ab4f8; font-size:0.9rem; margin-bottom:12px; }
+    .ref-grid { display:flex; gap:14px; flex-wrap:wrap; }
+    .ref-card { flex:1; min-width:180px; max-width:240px; background:#0f3460; border-radius:10px; overflow:hidden; text-align:center; }
+    .ref-card-img { width:100%; aspect-ratio:1; object-fit:cover; background:#0a0a1a; display:flex; align-items:center; justify-content:center; color:#555; font-size:0.75rem; }
+    .ref-card-label { padding:6px; font-size:0.74rem; color:#aaa; }
+    .ref-custom-prompt { width:calc(100% - 16px); margin:4px 8px; padding:4px 6px; background:#0a0a1a; border:1px solid #333; border-radius:4px; color:#aaa; font-size:0.68rem; font-family:inherit; }
+    .ref-card .regen-btn { display:block; width:100%; padding:5px; background:#1a1a2e; border:none; color:#f0a500; cursor:pointer; font-size:0.7rem; }
+    .ref-card .regen-btn:hover { background:#2a2a4e; }
+    .ref-status { padding:3px; font-size:0.68rem; }
+    .ref-status.generating { color:#f0a500; } .ref-status.done { color:#4caf50; } .ref-status.failed { color:#ff6b6b; }
+    .confirm-section { display:none; text-align:center; padding:16px 0; margin-bottom:20px; }
+    .confirm-section.show { display:block; }
+    .confirm-hint { color:#666; font-size:0.75rem; margin-top:6px; }
+    .result-section { display:none; } .result-section.show { display:block; }
+    .result-meta { text-align:center; color:#888; margin-bottom:18px; font-size:0.82rem; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+    .shot-card { background:#16213e; border:1px solid #0f3460; border-radius:12px; overflow:hidden; }
+    .shot-card:hover { border-color:#f0a500; }
+    .shot-image-wrap { width:100%; aspect-ratio:16/9; background:#0a0a1a; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .shot-image-wrap img { width:100%; height:100%; object-fit:cover; }
+    .shot-image-placeholder { color:#555; font-size:0.8rem; }
+    .shot-image-wrap .regen-shot-btn { position:absolute; bottom:6px; right:6px; background:rgba(0,0,0,0.7); color:#f0a500; border:1px solid #f0a500; padding:3px 8px; border-radius:4px; font-size:0.65rem; cursor:pointer; display:none; }
+    .shot-image-wrap:hover .regen-shot-btn { display:block; }
+    .shot-body { padding:14px 18px; }
+    .shot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #0f3460; }
+    .shot-number { font-size:1rem; font-weight:700; color:#f0a500; }
+    .shot-type-tag { background:#0f3460; color:#8ab4f8; padding:2px 8px; border-radius:10px; font-size:0.72rem; }
+    .shot-field { margin-bottom:8px; }
+    .shot-field-label { font-size:0.65rem; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; }
+    .shot-field-value { font-size:0.82rem; line-height:1.5; }
+    .prompt-box { background:#0a0a1a; border:1px solid #333; border-radius:6px; padding:8px 36px 8px 8px; margin-top:3px; font-size:0.73rem; color:#aaa; word-break:break-all; position:relative; }
+    .prompt-actions { position:absolute; top:6px; right:6px; display:flex; gap:4px; }
+    .prompt-actions button { background:#f0a500; color:#1a1a2e; border:none; padding:2px 8px; border-radius:3px; font-size:0.65rem; cursor:pointer; }
+    .prompt-actions select { background:#0a0a1a; color:#aaa; border:1px solid #333; border-radius:3px; font-size:0.65rem; padding:2px 4px; }
+    .history-sidebar { display:none; position:fixed; top:0; right:0; width:300px; height:100vh; background:#16213e; border-left:1px solid #0f3460; z-index:100; overflow-y:auto; padding:20px; }
+    .history-sidebar.show { display:block; }
+    .history-sidebar h3 { color:#f0a500; margin-bottom:16px; font-size:1rem; }
+    .history-item { padding:10px; border-bottom:1px solid #0f3460; cursor:pointer; font-size:0.8rem; }
+    .history-item:hover { background:#1a2a4e; }
+    .history-item .hi-topic { color:#ccc; } .history-item .hi-meta { color:#666; font-size:0.7rem; margin-top:3px; }
+    .history-close { position:absolute; top:12px; right:16px; background:none; border:none; color:#aaa; font-size:1.2rem; cursor:pointer; }
 </style>
 </head>
 <body>
-
-<!-- 历史侧边栏 -->
-<div class="history-sidebar" id="historySidebar">
-    <button class="history-close" onclick="toggleHistory()">x</button>
-    <h3>历史记录</h3>
-    <div id="historyList"><p style="color:#666;font-size:0.8rem">加载中...</p></div>
-</div>
+<div class="history-sidebar" id="historySidebar"><button class="history-close" onclick="toggleHistory()">x</button><h3>历史记录</h3><div id="historyList"><p style="color:#666;font-size:0.8rem">加载中...</p></div></div>
 
 <div class="container">
-    <div class="topbar">
-        <h1>STORYBOARD AI</h1>
-        <div class="topbar-actions">
-            <button class="icon-btn" onclick="toggleHistory()">历史</button>
-            <button class="icon-btn" onclick="window.location.href='/settings'">设置</button>
-        </div>
-    </div>
+    <div class="topbar"><h1>STORYBOARD AI</h1><div class="topbar-actions"><button class="icon-btn" onclick="toggleHistory()">历史</button><button class="icon-btn" onclick="window.location.href='/settings'">设置</button></div></div>
 
-    <!-- 输入区 -->
     <div class="input-section">
         <div class="form-group"><label>短剧主题</label><input id="topic" type="text" placeholder="比如：雨夜重逢..."></div>
         <div class="form-group"><label>剧本内容</label><textarea id="script" rows="4" placeholder="用大白话描述你的故事..."></textarea></div>
         <div class="form-row">
-            <div class="form-group">
-                <label>分镜数量</label>
-                <select id="shotTier"><option value="quick">速览 (3-5镜)</option><option value="standard" selected>标准 (6-10镜)</option><option value="full">完整 (10-20镜)</option></select>
-            </div>
-            <div class="form-group">
-                <label>视频提示词格式</label>
-                <select id="videoModel"><option value="通用模板" selected>通用模板</option><option value="豆包 Seedance">豆包 Seedance</option><option value="Google VEO">Google VEO</option></select>
-            </div>
+            <div class="form-group"><label>分镜数量</label><select id="shotTier"><option value="quick">速览 (3-5镜)</option><option value="standard" selected>标准 (6-10镜)</option><option value="full">完整 (10-20镜)</option></select></div>
+            <div class="form-group"><label>视频提示词格式</label><select id="videoModel"><option value="通用模板" selected>通用模板</option><option value="豆包 Seedance">豆包 Seedance</option><option value="Google VEO">Google VEO</option></select></div>
         </div>
-        <div class="form-group">
-            <label>风格偏好</label>
+        <div class="form-group"><label>风格偏好</label>
             <div class="style-options" id="styleOptions">
-                <button class="style-btn" data-style="甜宠">甜宠</button>
-                <button class="style-btn" data-style="悬疑">悬疑</button>
-                <button class="style-btn" data-style="搞笑">搞笑</button>
-                <button class="style-btn" data-style="古风">古风</button>
-                <button class="style-btn active" data-style="都市">都市</button>
-                <button class="style-btn" data-style="神话">神话</button>
-                <button class="style-btn" data-style="人像摄影">人像摄影</button>
-                <button class="style-btn" data-style="电影写真">电影写真</button>
+                <button class="style-btn" data-style="甜宠">甜宠</button><button class="style-btn" data-style="悬疑">悬疑</button><button class="style-btn" data-style="搞笑">搞笑</button><button class="style-btn" data-style="古风">古风</button><button class="style-btn active" data-style="都市">都市</button><button class="style-btn" data-style="神话">神话</button><button class="style-btn" data-style="人像摄影">人像摄影</button><button class="style-btn" data-style="电影写真">电影写真</button>
             </div>
         </div>
         <div class="form-group"><label>自定义风格（选填）</label><input id="customStyle" type="text" placeholder="比如：王家卫式抽帧+霓虹美学..."></div>
         <button class="gen-btn" id="generateBtn" onclick="startGenerate()">生成分镜</button>
     </div>
 
-    <!-- 进度 -->
     <div class="progress-panel" id="progressPanel">
         <div class="progress-text" id="progressText"></div>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
@@ -171,35 +124,79 @@
 
     <div class="error-panel" id="errorPanel"></div>
     <div class="visual-setting-card" id="visualSettingCard"><h3>统一视觉设定</h3><div class="vs-grid" id="visualSettingGrid"></div></div>
-    <div class="ref-panel" id="refPanel"><h3>参考图</h3><div class="ref-grid" id="refGrid"></div></div>
+    <div class="ref-panel" id="refPanel">
+        <h3>参考图</h3>
+        <div class="ref-grid" id="refGrid"></div>
+        <div class="confirm-section" id="confirmSection" style="margin-top:16px; padding-top:16px; border-top:1px solid #0f3460;">
+            <button class="gen-btn" onclick="confirmAndGenerate()">确认并生成分镜图</button>
+            <p class="confirm-hint" style="margin-top:6px">检查参考图无误后再确认。可在上方输入补充提示词后重新生成。</p>
+        </div>
+    </div>
+
     <div class="result-section" id="resultSection"><div class="result-meta" id="resultMeta"></div><div class="card-grid" id="cardGrid"></div></div>
 </div>
 
 <script>
+// ============================================================
+// 状态管理
+// ============================================================
 let currentSource = null;
 let appState = { visualSetting: null, refUrls: {}, shots: [], currentVideoModel: '通用模板' };
+
+// ============================================================
+// 工具函数
+// ============================================================
+function esc(s) { if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function showError(m) { const p = document.getElementById('errorPanel'); p.textContent = m; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 8000); }
+
+async function readSSEStream(response, handlers) {
+    const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = '';
+    const startTime = Date.now(); const TIMEOUT = 180000;
+    while (true) {
+        if (Date.now() - startTime > TIMEOUT) { showError('请求超时'); break; }
+        const {done, value} = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream: true});
+        const lines = buffer.split('\n'); buffer = lines.pop() || '';
+        let eventType = '';
+        for (const line of lines) {
+            if (!line.trim() || line.startsWith(':')) continue;
+            if (line.startsWith('event: ')) { eventType = line.slice(7).trim(); continue; }
+            if (line.startsWith('data: ')) {
+                try {
+                    const d = JSON.parse(line.slice(6));
+                    if (handlers[eventType]) handlers[eventType](d);
+                } catch(e) {}
+                eventType = '';
+            }
+        }
+    }
+}
+
+// ============================================================
+// 风格选择
+// ============================================================
 
 document.querySelectorAll('.style-btn').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 }));
-
 function getStyle() { return (document.querySelector('.style-btn.active') || {}).dataset?.style || '都市'; }
 
+// ============================================================
+// 阶段 1-3: 文字分镜 + 视觉设定 + 参考图
+// ============================================================
 function startGenerate() {
     if (currentSource) { currentSource.close(); currentSource = null; }
-    const topic = document.getElementById('topic').value.trim();
-    const script = document.getElementById('script').value.trim();
+    const topic = document.getElementById('topic').value.trim(), script = document.getElementById('script').value.trim();
     if (!topic) { showError('请填写短剧主题'); return; }
     if (!script) { showError('请填写剧本内容'); return; }
 
     appState = { visualSetting: null, refUrls: {}, shots: [], currentVideoModel: document.getElementById('videoModel').value };
-    ['resultSection','visualSettingCard','refPanel'].forEach(id => document.getElementById(id).classList.remove('show'));
+    ['resultSection','visualSettingCard','refPanel','confirmSection'].forEach(id => document.getElementById(id).classList.remove('show'));
     document.getElementById('cardGrid').innerHTML = document.getElementById('visualSettingGrid').innerHTML = document.getElementById('refGrid').innerHTML = '';
     document.getElementById('errorPanel').classList.remove('show');
-    const pp = document.getElementById('progressPanel'); pp.classList.add('show');
-    updateProgress({stage:0,text:'准备中...',percent:0});
-    ['stage1','stage2','stage3','stage4'].forEach(id => document.getElementById(id).classList.remove('active','done'));
+    resetProgressForStages123();
 
     const btn = document.getElementById('generateBtn'); btn.disabled = true; btn.textContent = '生成中...';
     const p = new URLSearchParams({topic, script, shot_tier: document.getElementById('shotTier').value, style: getStyle(), custom_style: document.getElementById('customStyle').value.trim()});
@@ -210,34 +207,86 @@ function startGenerate() {
     currentSource.addEventListener('visual_setting', e => { appState.visualSetting = JSON.parse(e.data); renderVS(appState.visualSetting); initRefPanel(); });
     currentSource.addEventListener('ref_image_ready', e => { const d = JSON.parse(e.data); appState.refUrls[d.ref_name] = d.image_url; updateRefCard(d.ref_name, 'done', d.image_url); });
     currentSource.addEventListener('ref_image_failed', e => { const d = JSON.parse(e.data); updateRefCard(d.ref_name, 'failed', null, d.error); });
-    currentSource.addEventListener('image_ready', e => { const d = JSON.parse(e.data); updateShotImage(d.shot_id, d.image_url); });
-    currentSource.addEventListener('errormsg', e => { currentSource?.close(); pp.classList.remove('show'); btn.disabled=false; btn.textContent='生成分镜'; showError(e.data); });
-    currentSource.addEventListener('saved', e => { const d = JSON.parse(e.data); console.log('Saved:', d.project_dir); });
+    currentSource.addEventListener('refs_complete', e => {
+        const d = JSON.parse(e.data); appState.refUrls = d.ref_urls || appState.refUrls;
+        document.getElementById('progressPanel').classList.remove('show');
+        document.getElementById('generateBtn').disabled = false; document.getElementById('generateBtn').textContent = '重新生成';
+        document.getElementById('confirmSection').classList.add('show');
+        currentSource?.close(); currentSource = null;
+    });
+    currentSource.addEventListener('errormsg', e => { currentSource?.close(); document.getElementById('progressPanel').classList.remove('show'); btn.disabled=false; btn.textContent='生成分镜'; showError(e.data); });
 }
 
+// ============================================================
+// 阶段 4: 分镜图生成（POST SSE）
+// ============================================================
+async function confirmAndGenerate() {
+    if (!appState.shots.length || !appState.visualSetting) { showError('请先生成文字分镜和参考图'); return; }
+
+    document.getElementById('confirmSection').classList.remove('show');
+    document.getElementById('progressPanel').classList.add('show');
+    resetProgressForStage4();
+    document.getElementById('generateBtn').disabled = true;
+
+    try {
+        const response = await fetch('/api/generate-images', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ shots: appState.shots, visual_setting: appState.visualSetting, ref_urls: appState.refUrls, topic: document.getElementById('topic').value.trim(), style: getStyle() }),
+        });
+        if (!response.ok) { const t = await response.text(); showError(t); return; }
+
+        await readSSEStream(response, {
+            progress: d => updateProgress(d),
+            image_ready: d => updateShotImage(d.shot_id, d.image_url),
+            errormsg: d => showError(d),
+        });
+        document.getElementById('progressPanel').classList.remove('show');
+        document.getElementById('generateBtn').disabled = false; document.getElementById('generateBtn').textContent = '重新生成';
+    } catch(e) { showError('阶段4失败: ' + e.message); document.getElementById('progressPanel').classList.remove('show'); document.getElementById('generateBtn').disabled = false; document.getElementById('generateBtn').textContent = '重新生成'; }
+}
+
+// ============================================================
+// 进度面板
+// ============================================================
 function updateProgress(d) {
     document.getElementById('progressText').textContent = d.text;
     document.getElementById('progressBar').style.width = d.percent + '%';
     ['stage1','stage2','stage3','stage4'].forEach((id,i) => { const el = document.getElementById(id); el.classList.remove('active','done'); if(i+1 < d.stage) el.classList.add('done'); if(i+1 === d.stage) el.classList.add('active'); });
-    if (d.done && d.stage === 4) {
-        document.getElementById('progressPanel').classList.remove('show');
-        document.getElementById('generateBtn').disabled = false;
-        document.getElementById('generateBtn').textContent = '生成分镜';
-        currentSource?.close(); currentSource = null;
-    }
 }
 
-function showError(m) { const p = document.getElementById('errorPanel'); p.textContent = m; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 8000); }
+function resetProgressForStages123() {
+    document.getElementById('progressPanel').classList.add('show');
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressText').textContent = '准备中...';
+    ['stage1','stage2','stage3','stage4'].forEach(id => document.getElementById(id).classList.remove('active','done'));
+}
 
+function resetProgressForStage4() {
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressText').textContent = '正在生成分镜配图...';
+    ['stage1','stage2','stage3'].forEach(id => document.getElementById(id).classList.add('done'));
+    document.getElementById('stage4').classList.remove('done'); document.getElementById('stage4').classList.add('active');
+}
+
+// ============================================================
+// UI 渲染: 视觉设定 + 参考图
+// ============================================================
 function renderVS(vs) {
-    const fields = [['角色','characters'],['场景','core_scenes'],['画风','art_style'],['色调','color_palette'],['光线','lighting'],['负面约束','negative_prompt']];
+    const fields = [['角色设定','characters'],['核心场景','core_scenes'],['画风','art_style'],['色调','color_palette'],['光线','lighting'],['负面约束','negative_prompt']];
     document.getElementById('visualSettingGrid').innerHTML = fields.map(([l,k]) => `<div class="vs-field"><span class="vs-label">${l}</span><br>${esc(vs[k]||'')}</div>`).join('');
     document.getElementById('visualSettingCard').classList.add('show');
 }
 
 function initRefPanel() {
     const refs = [['char_front','角色正面'],['char_full','角色全身'],['scene_main','核心场景']];
-    document.getElementById('refGrid').innerHTML = refs.map(([n,l]) => `<div class="ref-card" id="refCard_${n}"><div class="ref-card-img" id="refImg_${n}"><span class="shot-image-placeholder">等待...</span></div><div class="ref-status generating" id="refStatus_${n}">生成中...</div><div class="ref-card-label">${l}</div><button class="regen-btn" id="refRegen_${n}" onclick="regenerateRef('${n}')" disabled>重新生成</button></div>`).join('');
+    document.getElementById('refGrid').innerHTML = refs.map(([n,l]) => `<div class="ref-card" id="refCard_${n}">
+        <div class="ref-card-img" id="refImg_${n}"><span class="shot-image-placeholder">等待...</span></div>
+        <div class="ref-status generating" id="refStatus_${n}">生成中...</div>
+        <div class="ref-card-label">${l}</div>
+        <input class="ref-custom-prompt" id="custom_${n}" placeholder="补充提示词（选填）">
+        <button class="regen-btn" id="refRegen_${n}" onclick="regenerateRef('${n}')" disabled>重新生成</button>
+    </div>`).join('');
     document.getElementById('refPanel').classList.add('show');
 }
 
@@ -249,13 +298,23 @@ function updateRefCard(n, s, url, err) {
     else { se.textContent='生成中...'; re.disabled=true; }
 }
 
-async function regenerateRef(n) { if(!appState.visualSetting) return; updateRefCard(n,'generating'); try { const r = await fetch('/api/regenerate-ref',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref_name:n,visual_setting:appState.visualSetting})}); const d = await r.json(); if(d.error) updateRefCard(n,'failed',null,d.error); else { appState.refUrls[n]=d.image_url; updateRefCard(n,'done',d.image_url); } } catch(e) { updateRefCard(n,'failed',null,e.message); } }
+async function regenerateRef(n) {
+    if(!appState.visualSetting) return;
+    updateRefCard(n,'generating');
+    const customPrompt = document.getElementById('custom_'+n)?.value?.trim() || '';
+    try {
+        const r = await fetch('/api/regenerate-ref',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref_name:n,visual_setting:appState.visualSetting,custom_prompt:customPrompt})});
+        const d = await r.json();
+        if(d.error) updateRefCard(n,'failed',null,d.error);
+        else { appState.refUrls[n]=d.image_url; updateRefCard(n,'done',d.image_url); }
+    } catch(e) { updateRefCard(n,'failed',null,e.message); }
+}
 
 function renderStoryboard(data) {
     document.getElementById('resultMeta').textContent = `共 ${data.shots.length} 镜 · ${data.model} · ${data.usage.completion_tokens} token`;
     document.getElementById('cardGrid').innerHTML = data.shots.map(s => `
         <div class="shot-card" id="shotCard_${s.shot_id}">
-            <div class="shot-image-wrap" id="shotImg_${s.shot_id}"><span class="shot-image-placeholder">等待生成图片...</span><button class="regen-shot-btn" onclick="regenerateShot(${s.shot_id})" disabled>重新生成本镜</button></div>
+            <div class="shot-image-wrap" id="shotImg_${s.shot_id}"><span class="shot-image-placeholder">待确认后生成...</span><button class="regen-shot-btn" onclick="regenerateShot(${s.shot_id})" disabled>重新生成本镜</button></div>
             <div class="shot-body">
                 <div class="shot-header"><span class="shot-number">SHOT ${s.shot_id}</span><span class="shot-type-tag">${esc(s.shot_type)}</span></div>
                 <div class="shot-field"><div class="shot-field-label">画面描述</div><div class="shot-field-value">${esc(s.visual_description)}</div></div>
@@ -264,7 +323,7 @@ function renderStoryboard(data) {
                 <div class="shot-field"><div class="shot-field-label">画面提示词</div>
                     <div class="prompt-box" id="promptBox_${s.shot_id}">${esc(s.image_prompt)}
                         <div class="prompt-actions">
-                            ${videoModelSelect(s.shot_id)}
+                            <select id="fmtSel_${s.shot_id}" onchange="switchFormat(${s.shot_id})">${['通用模板','豆包 Seedance','Google VEO'].map(o => `<option value="${o}" ${o===appState.currentVideoModel?'selected':''}>${o}</option>`).join('')}</select>
                             <button onclick="copyPrompt('promptBox_${s.shot_id}')">复制</button>
                         </div>
                     </div>
@@ -274,22 +333,13 @@ function renderStoryboard(data) {
     document.getElementById('resultSection').classList.add('show');
 }
 
-function videoModelSelect(shotId) {
-    const opts = ['通用模板','豆包 Seedance','Google VEO'];
-    const sel = appState.currentVideoModel || '通用模板';
-    return `<select id="fmtSel_${shotId}" onchange="switchFormat(${shotId})">${opts.map(o => `<option value="${o}" ${o===sel?'selected':''}>${o}</option>`).join('')}</select>`;
-}
-
 async function switchFormat(shotId) {
-    const sel = document.getElementById('fmtSel_'+shotId);
-    const model = sel.value;
-    const shot = appState.shots.find(s => s.shot_id === shotId);
-    if (!shot) return;
+    const model = document.getElementById('fmtSel_'+shotId).value;
+    const shot = appState.shots.find(s => s.shot_id === shotId); if (!shot) return;
     try {
         const r = await fetch('/api/convert-prompt', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image_prompt:shot.image_prompt,model})});
         const d = await r.json();
-        const box = document.getElementById('promptBox_'+shotId);
-        box.childNodes[0].textContent = d.converted_prompt;
+        document.getElementById('promptBox_'+shotId).childNodes[0].textContent = d.converted_prompt;
     } catch(e) {}
 }
 
@@ -303,24 +353,22 @@ async function regenerateShot(shotId) {
     document.getElementById('shotImg_'+shotId).innerHTML = '<span class="shot-image-placeholder">重新生成中...</span>';
     try {
         const r = await fetch('/api/regenerate-shot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shot:s,visual_setting:appState.visualSetting,ref_urls:appState.refUrls})});
-        const d = await r.json();
-        updateShotImage(shotId, d.image_url || null);
+        const d = await r.json(); updateShotImage(shotId, d.image_url || null);
     } catch(e) { updateShotImage(shotId, null); }
 }
 
-function copyPrompt(boxId) {
-    const box = document.getElementById(boxId);
-    const text = box.childNodes[0].textContent.trim();
-    navigator.clipboard.writeText(text).then(() => { /* visual feedback */ });
-}
+function copyPrompt(boxId) { navigator.clipboard.writeText(document.getElementById(boxId).childNodes[0].textContent.trim()); }
 
+// ============================================================
+// 历史记录
+// ============================================================
 async function toggleHistory() {
     const sidebar = document.getElementById('historySidebar');
     sidebar.classList.toggle('show');
     if (sidebar.classList.contains('show')) {
         try {
             const r = await fetch('/api/history'); const data = await r.json();
-            document.getElementById('historyList').innerHTML = data.length ? data.map(h => 
+            document.getElementById('historyList').innerHTML = data.length ? data.map(h =>
                 `<div class="history-item" onclick="loadHistory('${h.id}')"><div class="hi-topic">${esc(h.topic)}</div><div class="hi-meta">${h.created_at} · ${h.style} · ${h.shot_count}镜</div></div>`
             ).join('') : '<p style="color:#666;font-size:0.8rem">暂无记录</p>';
         } catch(e) { document.getElementById('historyList').innerHTML = '<p style="color:#666">加载失败</p>'; }
@@ -336,7 +384,6 @@ async function loadHistory(projectId) {
     } catch(e) { showError('加载历史记录失败'); }
 }
 
-function esc(s) { if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 </script>
 </body>
 </html>
