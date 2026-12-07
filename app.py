@@ -142,6 +142,7 @@ def api_generate_stream():
         while True:
             remaining = deadline - monotonic()
             if remaining <= 0:
+                logger.error("阶段1文字分镜生成超时")
                 yield _sse("errormsg", "文字分镜生成超时，请重试")
                 return
             try:
@@ -166,7 +167,10 @@ def api_generate_stream():
         # === 阶段2: 视觉设定 ===
         yield _sse("progress", json.dumps({"stage": 2, "text": "生成统一视觉设定...", "percent": 28}, ensure_ascii=False))
         try: vs = generate_visual_setting(topic=topic, script=script, style=style, custom_style=custom_style, shots=shots, style_guide_text=get_style_guide_text(style))
-        except Exception as e: yield _sse("errormsg", f"视觉设定失败: {e}"); return
+        except Exception as e:
+            logger.error(f"阶段2视觉设定失败: {type(e).__name__}")
+            yield _sse("errormsg", f"视觉设定失败: {e}")
+            return
         yield _sse("visual_setting", json.dumps(vs, ensure_ascii=False))
         yield _sse("progress", json.dumps({"stage": 2, "text": "视觉设定完成", "percent": 35, "done": True}, ensure_ascii=False))
 

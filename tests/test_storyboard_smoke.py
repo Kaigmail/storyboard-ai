@@ -98,5 +98,17 @@ class StoryboardSmokeTests(unittest.TestCase):
             self.assertIn("event: errormsg", body)
             self.assertIn("超时", body)
             self.assertNotIn("event: result", body)
+            self.assertIn("[ERROR] 阶段1文字分镜生成超时", (self.root / "app.log").read_text(encoding="utf-8"))
         finally:
             release.set()
+
+
+    def test_visual_settings_failure_stops_stream_and_logs(self):
+        self.config()
+        args = {"topic": "Synthetic", "script": "Synthetic test"}
+        with patch.object(storyboard, "call_llm_raw", return_value={"shots": [{"shot_id": 1}]}), \
+             patch.object(storyboard, "generate_visual_setting", side_effect=RuntimeError("fixture")):
+            body = self.client.get("/api/generate-stream", query_string=args).get_data(as_text=True)
+        self.assertIn("event: errormsg", body)
+        self.assertNotIn("event: visual_setting", body)
+        self.assertIn("[ERROR] 阶段2视觉设定失败: RuntimeError", (self.root / "app.log").read_text(encoding="utf-8"))
