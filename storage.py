@@ -38,8 +38,8 @@ def get_storage_path(config: dict = None) -> str:
     path = config.get("storage_path", "")
     if path and os.path.isdir(path):
         return path
-    # 默认：文档/storyboard-ai
-    default = os.path.join(os.path.expanduser("~"), "Documents", "storyboard-ai")
+    # 默认：C:\Users\<用户名>\storyboard-ai
+    default = os.path.join(os.path.expanduser("~"), "storyboard-ai")
     os.makedirs(default, exist_ok=True)
     return default
 
@@ -99,17 +99,49 @@ def save_project(
         save_json(ref_urls, os.path.join(project_dir, "ref_urls.json"))
 
 
-def download_ref_images(project_dir: str, ref_urls: dict) -> dict:
-    """下载参考图到本地，返回 {ref_name: local_path}"""
+def download_ref_images(project_dir: str, ref_urls: dict, ref_prompts: dict = None) -> dict:
+    """下载参考图到本地，返回 {ref_name: local_path}。同时保存 prompt txt。"""
     local = {}
     for ref_name, url in ref_urls.items():
         if not url:
             continue
-        ext = ".png"
-        local_path = os.path.join(project_dir, f"ref_{ref_name}{ext}")
+        local_path = os.path.join(project_dir, f"ref_{ref_name}.png")
         if download_image(url, local_path):
             local[ref_name] = local_path
+    # 保存 prompt txt
+    if ref_prompts:
+        for ref_name, prompt_text in ref_prompts.items():
+            txt_path = os.path.join(project_dir, f"ref_{ref_name}_prompt.txt")
+            with open(txt_path, "w", encoding="utf-8") as f:
+                f.write(f"{ref_name} 参考图生成 Prompt\n")
+                f.write(f"生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+                f.write(f"{'='*50}\n\n")
+                f.write(prompt_text)
     return local
+
+
+def save_project_readme(project_dir: str, topic: str, style: str, shots: list):
+    """在项目文件夹根目录生成 README.txt 摘要"""
+    lines = []
+    lines.append("=" * 50)
+    lines.append(f"项目: {topic}")
+    lines.append(f"风格: {style}")
+    lines.append(f"生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    lines.append(f"分镜数: {len(shots)}")
+    lines.append("=" * 50)
+    lines.append("")
+
+    for s in shots:
+        lines.append(f"SHOT {s.get('shot_id', '?')}  [{s.get('shot_type', '')}]")
+        lines.append(f"  画面描述: {s.get('visual_description', '')}")
+        lines.append(f"  人物动作: {s.get('character_action', '')}")
+        lines.append(f"  台词/旁白: {s.get('dialogue_narration', '') or '（无）'}")
+        lines.append(f"  提示词: {s.get('image_prompt', '')}")
+        lines.append(f"  图片: shot_{s.get('shot_id', 0):02d}.png")
+        lines.append("")
+
+    with open(os.path.join(project_dir, "README.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 
 def download_shot_images(project_dir: str, shots: list, image_urls: list) -> list:

@@ -9,3 +9,5 @@ build/
 *.spec
 test_*.py
 test_*.json
+
+!tests/test_storyboard_smoke.py

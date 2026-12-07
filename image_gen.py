@@ -173,7 +173,7 @@ def _text2image_with_refs(prompt: str, ref_image_urls: list, size: str = "1K", n
 # 参考图生成
 # ============================================================
 
-def generate_char_portrait(visual_setting: dict) -> str:
+def generate_char_portrait(visual_setting: dict, custom_prompt: str = "") -> str:
     """生成角色正面参考图，返回图片 URL"""
     prompt = f"""Character reference sheet, front view portrait against plain light gray background.
 {visual_setting.get('characters', '')}
@@ -181,11 +181,13 @@ Studio lighting, neutral expression, looking at camera.
 {visual_setting.get('art_style', 'photorealistic')}
 {visual_setting.get('negative_prompt', '')}
 photorealistic, high detail, professional headshot style, clean background."""
+    if custom_prompt:
+        prompt += f"\n\nAdditional requirements: {custom_prompt}"
     urls = _text2image(prompt, size="1K", n=1)
     return urls[0] if urls else None
 
 
-def generate_char_fullbody(visual_setting: dict) -> str:
+def generate_char_fullbody(visual_setting: dict, custom_prompt: str = "") -> str:
     """生成角色全身参考图，返回图片 URL"""
     prompt = f"""Character reference sheet, full body standing pose against plain light gray background.
 {visual_setting.get('characters', '')}
@@ -193,19 +195,31 @@ Full outfit shown clearly, neutral standing pose, arms at sides.
 {visual_setting.get('art_style', 'photorealistic')}
 {visual_setting.get('negative_prompt', '')}
 photorealistic, high detail, fashion catalog style, clean background."""
+    if custom_prompt:
+        prompt += f"\n\nAdditional requirements: {custom_prompt}"
     urls = _text2image(prompt, size="1K", n=1)
     return urls[0] if urls else None
 
 
-def generate_scene_reference(visual_setting: dict) -> str:
-    """生成核心场景参考图，返回图片 URL"""
-    prompt = f"""Environment reference image, establishing shot, no characters in frame.
+def generate_scene_reference(visual_setting: dict, custom_prompt: str = "") -> str:
+    """生成核心场景参考图，返回图片 URL（三重无人约束）"""
+    prompt = f"""ABSOLUTELY NO PEOPLE, NO CHARACTERS, NO HUMANS.
+Empty location reference image — architecture, furniture, lighting, atmosphere only.
+NO silhouettes, NO figures, NO faces, NO hands, NO body parts of any kind.
+
 {visual_setting.get('core_scenes', '')}
 {visual_setting.get('art_style', 'cinematic')}
 Color palette: {visual_setting.get('color_palette', '')}
 Lighting: {visual_setting.get('lighting', '')}
+
+NO PEOPLE, NO CHARACTERS, NO HUMANS, NO FIGURES.
 {visual_setting.get('negative_prompt', '')}
+people, person, human, character, figure, silhouette, face
+
+CRITICAL: This must be a completely empty scene. ZERO people of any kind.
 Cinematic composition, high detail, wide angle establishing shot."""
+    if custom_prompt:
+        prompt += f"\n\nAdditional requirements: {custom_prompt}"
     urls = _text2image(prompt, size="1K", n=1)
     return urls[0] if urls else None
 
