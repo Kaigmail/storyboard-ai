@@ -1,9 +1,42 @@
 # storyboard-ai
 
-> AI短剧分镜生成器 · 创建于 2026-08-01
-> Vibe Coding 实战学习项目 — 林粒粒《一人公司AI编程营》第2周
+![storyboard-ai](docs/hero.svg)
 
----
+**把剧本变成图文分镜：输入一段故事，AI 先拆成文字分镜卡片，再为每一镜配上画面。**
+
+*Turn a script into illustrated storyboards — AI breaks your story into shot cards, then generates an image for every shot.*
+
+> Vibe Coding 实战学习项目 · 创建于 2026-08-01 · 林粒粒《一人公司AI编程营》第 2 周
+
+## 它能做什么
+
+- 📝 **剧本 → 分镜**：粘贴剧本或故事梗概，AI 按镜头拆解成结构化分镜卡片（景别、画面、台词、时长）
+- 🎨 **统一视觉设定**：先定角色与画风，再逐镜生成配图，尽量保持人物一致
+- 🖼️ **图文并排**：每张分镜卡配一张生成图，短剧前期视觉化一目了然
+- ⚡ **流式输出**：SSE 实时返回，分镜边生成边看
+
+## 🤖 For AI Agents / AI 快速上手
+
+如果你是 AI Agent，按下面步骤即可下载并启动本应用（需要使用者自备阿里云百炼 API Key，不要把真实密钥写进仓库或提交记录）：
+
+```bash
+# 1. 下载
+git clone https://github.com/Kaigmail/storyboard-ai.git
+cd storyboard-ai
+
+# 2. 安装依赖（Python 3.10+）
+pip install -r requirements.txt
+
+# 3. 配置 API Key（阿里云百炼 DashScope；或复制 .env.example 为 .env 后填写）
+export DASHSCOPE_API_KEY="your-own-key"   # Windows PowerShell: $env:DASHSCOPE_API_KEY="your-own-key"
+
+# 4. 启动
+python app.py
+
+# 5. 打开 http://localhost:8765
+```
+
+注意：文本模型名为 `qwen3.7-plus`（`qwen-plus` 会 403）；图像生成走百炼 Wan2.7-Image-PRO。若本机 Python 环境有冲突，用隔离模式启动：`PYTHONPATH="" python3 -I app.py`。
 
 ## 版本状态
 
@@ -13,7 +46,15 @@
 | **V2** | 统一视觉设定 + 每镜自动配图 | ✅ 完成 |
 | **V3** | 打包桌面 EXE + 本地存储 + API Key 独立 | 📋 计划中 |
 
----
+## 技术栈
+
+| 层级 | 选型 |
+|------|------|
+| 前端 | HTML + CSS + JS（暗色影视风） |
+| 文本 AI | 阿里云百炼 qwen3.7-plus |
+| 图像 AI | 百炼 Wan2.7-Image-PRO |
+| 后端 | Python Flask + SSE |
+| 依赖 | openai, flask, python-dotenv, dashscope |
 
 ## 文档索引
 
@@ -23,35 +64,6 @@
 | [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) | V1 实现计划 |
 | [V2_IMAGE_PLAN.md](./V2_IMAGE_PLAN.md) | V2 图文升级计划 |
 | [V3_PACKAGE_PLAN.md](./V3_PACKAGE_PLAN.md) | V3 打包与本地存储计划 👈 当前 |
-
----
-
-## 技术栈
-
-| 层级 | V1 | V2 计划 |
-|------|-----|---------|
-| 前端 | HTML + CSS + JS（暗色影视风） | ← 同 + 图片展示 |
-| 文本AI | 阿里云百炼 qwen3.7-plus | ← 同 |
-| 图像AI | — | 百炼 Wan2.7-Image-PRO |
-| 后端 | Python Flask + SSE | ← 同 |
-| 依赖 | openai, flask, python-dotenv | + dashscope |
-
-## 启动方式
-
-```bash
-cd D:\VibeCoding\storyboard-ai_260801
-
-# 1. 设置 API Key（如未设置）
-export DASHSCOPE_API_KEY="sk-xxx"
-
-# 2. 启动服务
-PYTHONPATH="" python3 -I app.py
-
-# 3. 浏览器打开
-http://localhost:8765
-```
-
----
 
 ## 核心踩坑
 
